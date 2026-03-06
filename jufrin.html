@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Kamu ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background: radial-gradient(circle at top,#0b0f2a,#020412);
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+/* OPENING */
+
+#opening{
+position:fixed;
+width:100%;
+height:100vh;
+background:#020412;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+}
+
+#startBtn{
+padding:16px 35px;
+border:none;
+border-radius:40px;
+background:#ff6b81;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+/* STAR */
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+opacity:.8;
+}
+
+/* METEOR */
+
+.meteor{
+position:fixed;
+width:3px;
+height:120px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:meteor 2s linear forwards;
+}
+
+@keyframes meteor{
+from{transform:translate(0,0) rotate(45deg)}
+to{transform:translate(-600px,600px) rotate(45deg);opacity:0}
+}
+
+/* SECTION */
+
+.section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+opacity:0;
+transform:translateY(80px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{font-size:42px}
+p{max-width:650px;font-size:18px;line-height:1.8}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,160px);
+gap:20px;
+margin-top:40px;
+}
+
+.gallery img{
+width:160px;
+height:160px;
+object-fit:cover;
+border-radius:18px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1)
+}
+
+/* FALLING PHOTO */
+
+.fall{
+position:fixed;
+width:70px;
+height:70px;
+border-radius:12px;
+object-fit:cover;
+animation:fall 6s linear forwards;
+}
+
+@keyframes fall{
+from{transform:translateY(-200px) rotate(0deg)}
+to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* LOVE PARTICLE */
+
+canvas{
+margin-top:40px;
+max-width:90%;
+}
+
+/* CAKE */
+
+.cake{
+font-size:80px;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+from{transform:translateY(0)}
+to{transform:translateY(-20px)}
+}
+
+/* ENVELOPE */
+
+.envelope{
+width:200px;
+height:130px;
+background:#ff6b81;
+position:relative;
+cursor:pointer;
+margin-top:30px;
+border-radius:10px;
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:-65px;
+left:0;
+width:0;
+height:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-bottom:65px solid #ff6b81;
+transition:1s;
+}
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+.letter{
+opacity:0;
+margin-top:20px;
+max-width:600px;
+transition:1s;
+}
+
+.letter.show{
+opacity:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+
+<h1>Untuk Gita Tersayang ❤️</h1>
+<p>Aku punya sesuatu untuk kamu...</p>
+
+<button id="startBtn">Di Klik Ya Cantik</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<section class="section">
+
+<h1>Selamat Ulang Tahun 🎂</h1>
+<h2 style="color:#ff6b81">JUFRIN SAGITA FEDORA DIVARANTI</h2>
+<p>Scroll ke bawah ya... aku ada sedikit dokumentasi buat dd ❤️</p>
+
+</section>
+
+
+<section class="section">
+
+<h1>Hari Pertama Kita ❤️</h1>
+
+<p>
+Aku masih ingat hari itu  
+hari dimana aku pertama kali melihat dd lagi.
+Sejak saat itu aku selalu bertanya-tanya, apakah ini waktu yang tepat.
+</p>
+
+<div class="gallery">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h1>Saat Kita Mulai Dekat ✨</h1>
+
+<p>
+Dari obrolan kecil, sambil aku nyari topik saat mabar pubg  
+menjadi cerita yang panjang setiap hari.
+</p>
+
+<div class="gallery">
+<img src="foto4.jpeg">
+<img src="foto5.jpeg">
+<img src="foto6.jpeg">
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h1>Amplopnya Bisa Di Klik Bayiii💌 </h1>
+
+<div class="envelope" onclick="openLetter()" id="env"></div>
+
+<div class="letter" id="letter">
+
+<p>
+Untuk kamu yang selalu membuat hariku lebih indah.
+Terima kasih sudah hadir di hidupku.
+Terima kasih untuk setiap canda dan tawa.
+
+Aku tidak tahu masa depan seperti apa,
+tapi aku berharap satu hal...
+
+Semoga aku masih bisa ada
+di setiap cerita kamu nanti.
+
+Happy Birthday Baby ❤️
+</p>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h1>I LOVE YOU ❤️</h1>
+
+<canvas id="loveCanvas"></canvas>
+
+</section>
+
+
+<section class="section">
+
+<h1>Happy Birthday Baby Wish You All The Best 🎂</h1>
+
+<div class="cake">🎂</div>
+
+<div class="gallery">
+<img src="foto7.jpeg">
+<img src="foto8.jpeg">
+<img src="foto9.jpeg">
+</div>
+
+</section>
+
+
+<script>
+
+const startBtn=document.getElementById("startBtn")
+const music=document.getElementById("music")
+
+startBtn.onclick=()=>{
+document.getElementById("opening").style.display="none"
+music.play()
+}
+
+/* STARS */
+
+for(let i=0;i<150;i++){
+
+let star=document.createElement("div")
+star.className="star"
+
+star.style.left=Math.random()*100+"vw"
+star.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(star)
+
+}
+
+/* METEOR */
+
+setInterval(()=>{
+
+let m=document.createElement("div")
+m.className="meteor"
+
+m.style.left=Math.random()*100+"vw"
+m.style.top="0px"
+
+document.body.appendChild(m)
+
+setTimeout(()=>m.remove(),2000)
+
+},4000)
+
+/* FALLING PHOTO */
+
+const photos=["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg"]
+
+setInterval(()=>{
+
+let img=document.createElement("img")
+
+img.src=photos[Math.floor(Math.random()*photos.length)]
+
+img.className="fall"
+
+img.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(img)
+
+setTimeout(()=>img.remove(),6000)
+
+},2500)
+
+/* SCROLL ANIMATION */
+
+const sections=document.querySelectorAll(".section")
+
+window.addEventListener("scroll",()=>{
+
+sections.forEach(sec=>{
+
+const top=sec.getBoundingClientRect().top
+
+if(top<window.innerHeight-100){
+
+sec.classList.add("show")
+
+}
+
+})
+
+})
+
+/* ENVELOPE */
+
+function openLetter(){
+
+document.getElementById("env").classList.add("open")
+document.getElementById("letter").classList.add("show")
+
+}
+
+/* PARTICLE LOVE TEXT */
+
+const canvas=document.getElementById("loveCanvas")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth*0.9
+canvas.height=300
+
+ctx.font="80px Arial"
+ctx.fillText("I LOVE YOU",canvas.width/2-200,130)
+ctx.fillText("JUFRIN ❤️",canvas.width/2-220,220)
+
+let data=ctx.getImageData(0,0,canvas.width,canvas.height)
+
+let particles=[]
+
+for(let y=0;y<data.height;y+=6){
+for(let x=0;x<data.width;x+=6){
+
+if(data.data[(y*4*data.width)+(x*4)+3]>128){
+
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+tx:x,
+ty:y
+})
+
+}
+
+}
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+particles.forEach(p=>{
+
+p.x+=(p.tx-p.x)*0.06
+p.y+=(p.ty-p.y)*0.06
+
+ctx.fillStyle="pink"
+ctx.fillRect(p.x,p.y,2,2)
+
+})
+
+requestAnimationFrame(animate)
+
+}
+
+animate()
+
+</script>
+
+</body>
+</html>
